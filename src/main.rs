@@ -18,7 +18,7 @@ async fn main() -> std::io::Result<()> {
         .await
         .expect("Failed to connect to database");
 
-    let state = web::Data::new(state::AppState::new(db.clone()));
+    let state = web::Data::new(state::AppState::new(db));
 
     HttpServer::new(move || {
         App::new()
