@@ -11,7 +11,7 @@ impl MigrationTrait for Migration {
                 Table::create()
                     .table(Todo::Table)
                     .if_not_exists()
-                    .col(pk_auto(Todo::Id))
+                    .col(pk_auto(Todo::Id).auto_increment())
                     .col(string(Todo::Name).not_null())
                     .col(string(Todo::Description).default(""))
                     .col(boolean(Todo::Completed).default(false))
